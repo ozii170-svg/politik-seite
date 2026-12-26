@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REALITY CHECK: Medien. Corona. Wahlen.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F7F5F0;
+      --card: #FFFFFF;
+      --ink: #18181B;
+      --muted: #52525B;
+      --accent: #0F766E;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--paper);
+      color: var(--ink);
+      overflow-x: hidden;
+      /* Dezente Papierkörnung per SVG-Data-URI als CSS-Hintergrund */
+      background-image: radial-gradient(rgba(24, 24, 27, 0.045) 0.65px, transparent 0.65px);
+      background-size: 16px 16px;
+    }
+
+    .font-editorial {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+
+    /* Pop-in Scroll-Animation über IntersectionObserver */
+    .pop-reveal {
+      opacity: 0;
+      transform: translateY(24px) scale(0.965);
+      transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1), transform 0.62s cubic-bezier(0.34, 1.28, 0.64, 1);
+      will-change: transform, opacity;
+    }
+    .pop-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* 3D Flipkarten für Mythen vs. Fakten */
+    .flip-card {
+      perspective: 1100px;
+      cursor: pointer;
+    }
+    .flip-inner {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flip-card.is-flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+      position: absolute;
+      inset: 0;
+    }
+
+    /* Aktiver Filter-Button */
+    .filter-btn[aria-pressed="true"] {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pop-reveal,
+      .pop-reveal.is-visible {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .flip-inner {
+        transition: none !important;
+      }
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF !important; color: #18181B !important; }
+      .pop-reveal { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-teal-700/15 selection:text-teal-950">
+
+  <!-- Scroll-Fortschrittsbalken -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-1 bg-zinc-200/80 no-print">
+    <div id="scroll-progress" class="h-full w-0 bg-[#0F766E] transition-[width] duration-75"></div>
+  </div>
+
+  <!-- Top-Navigation -->
+  <header class="sticky top-1 z-40 mx-auto max-w-6xl px-4 pt-2 sm:px-6 no-print">
+    <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-zinc-200/90 bg-[#F7F5F0]/95 px-4 py-3 shadow-sm backdrop-blur">
+      <a href="#top" class="flex items-center gap-2.5 text-sm font-extrabold tracking-tight text-zinc-900">
+        <span class="h-2.5 w-2.5 rounded-full bg-[#0F766E]"></span>
+        <span>REALITY CHECK</span>
+        <span class="hidden sm:inline rounded-full bg-teal-50 px-2 py-0.5 text-[11px] font-semibold text-[#0F766E]">Politik-Handout</span>
+      </a>
+      <nav aria-label="Abschnitte" class="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
+        <a href="#video" class="rounded-lg px-2.5 py-1.5 text-zinc-700 hover:bg-white hover:text-zinc-900 transition">Video</a>
+        <a href="#medien" class="rounded-lg px-2.5 py-1.5 text-zinc-700 hover:bg-white hover:text-zinc-900 transition">Medien</a>
+        <a href="#presserat" class="rounded-lg px-2.5 py-1.5 text-zinc-700 hover:bg-white hover:text-zinc-900 transition">Presserat</a>
+        <a href="#wahlen" class="rounded-lg px-2.5 py-1.5 text-zinc-700 hover:bg-white hover:text-zinc-900 transition">Wahlen</a>
+        <a href="#quiz" class="rounded-lg bg-[#0F766E] px-3 py-1.5 text-white hover:bg-teal-800 transition">Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="mx-auto max-w-6xl space-y-16 px-4 py-10 sm:px-6 sm:py-14">
+
+    <!-- HERO & LOKALER VIDEO-PLATZHALTER -->
+    <section id="video" class="pop-reveal grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-5 space-y-5">
+        <p class="inline-flex items-center gap-2 rounded-full border border-teal-700/20 bg-teal-50/80 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#0F766E]">
+          Schulprojekt · Medien &amp; Demokratie
+        </p>
+        <h1 class="font-editorial text-4xl sm:text-5xl font-extrabold tracking-tight text-zinc-900 leading-[1.08]">
+          Medien. Corona. Wahlen.
+        </h1>
+        <p class="text-sm sm:text-base text-zinc-600 leading-relaxed">
+          Interaktives Begleitheft zu Medienvertrauen (2024), den Rügen des Deutschen Presserats (2020–2025) und den Funktionen von Wahlen rund um die Bundestagswahl 2025.
+        </p>
+        <div class="grid grid-cols-3 gap-3 pt-1">
+          <div class="rounded-2xl border border-zinc-200 bg-white p-3.5 shadow-sm">
+            <p class="text-2xl font-extrabold text-[#0F766E]"><span class="counter" data-target="47">0</span> %</p>
+            <p class="text-[11px] text-zinc-500 mt-0.5">Medienvertrauen 2024</p>
+          </div>
+          <div class="rounded-2xl border border-zinc-200 bg-white p-3.5 shadow-sm">
+            <p class="text-2xl font-extrabold text-zinc-900"><span class="counter" data-target="102">0</span></p>
+            <p class="text-[11px] text-zinc-500 mt-0.5">Rügen 2025</p>
+          </div>
+          <div class="rounded-2xl border border-zinc-200 bg-white p-3.5 shadow-sm">
+            <p class="text-2xl font-extrabold text-[#0F766E]"><span class="counter" data-target="82.5" data-decimals="1">0</span> %</p>
+            <p class="text-[11px] text-zinc-500 mt-0.5">Wahlbeteiligung 2025</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <div class="rounded-3xl border border-zinc-200 bg-white p-3 sm:p-4 shadow-md space-y-3">
+          <div class="relative overflow-hidden rounded-2xl bg-zinc-950 aspect-video">
+            <video id="projekt-video" controls preload="metadata" class="h-full w-full object-cover" poster="">
+              <source src="projektvideo.mp4" type="video/mp4" />
+            </video>
+            <div id="video-fallback" class="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-zinc-900 via-zinc-900 to-teal-950/80 p-6 text-center text-white">
+              <span class="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-teal-200">
+                Lokaler Video-Slot
+              </span>
+              <p class="mt-3 font-editorial text-xl sm:text-2xl font-bold">projektvideo.mp4</p>
+              <p class="mt-1.5 max-w-md text-xs sm:text-sm text-zinc-300">
+                Lege eure fertige Videodatei als <code class="rounded bg-white/10 px-1.5 py-0.5 text-teal-200">projektvideo.mp4</code> in denselben Ordner wie diese <code class="rounded bg-white/10 px-1.5 py-0.5 text-teal-200">index.html</code>, um sie hier direkt abzuspielen.
+              </p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-zinc-500">
+            <span>Format: 16:9 · Lokale Wiedergabe ohne Cloud-Abhängigkeit</span>
+            <span>Hinweis: Nachgespielte Rollen sind KI-gestützt</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1 · MEDIEN & VERTRAUENSCHECK -->
+    <section id="medien" class="space-y-6">
+      <div class="pop-reveal flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-zinc-200 pb-4">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-[#0F766E]">Modul 01 · Medien</p>
+          <h2 class="font-editorial text-3xl font-extrabold tracking-tight text-zinc-900">Vertrauen, Skepsis &amp; Mythen</h2>
+        </div>
+        <p class="text-xs text-zinc-500">Mainzer Langzeitstudie (Welle 2024) &amp; Schulbuch M1/M2</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Interaktiver Vertrauenscheck -->
+        <article class="pop-reveal lg:col-span-7 rounded-3xl border border-zinc-200 bg-white p-6 sm:p-7 shadow-sm space-y-5">
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <h3 class="text-lg font-bold text-zinc-900">Interaktiver Vertrauenscheck</h3>
+              <p class="text-xs text-zinc-500">Vergleiche deine Einschätzung mit den Daten von 2024.</p>
+            </div>
+            <div id="check-avatar" class="h-14 w-14 shrink-0 overflow-hidden rounded-2xl border border-zinc-200 bg-[#F7F5F0]"></div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-sm">
+              <label for="trust-slider" class="font-semibold text-zinc-800">Dein Vertrauen in etablierte Medien</label>
+              <span id="trust-value" class="rounded-lg bg-teal-50 px-2.5 py-1 text-sm font-extrabold text-[#0F766E]">47 %</span>
+            </div>
+            <input id="trust-slider" type="range" min="0" max="100" value="47" class="w-full accent-[#0F766E] cursor-pointer" />
+            <p id="trust-note" class="rounded-xl bg-[#F7F5F0] p-3.5 text-xs sm:text-sm text-zinc-700"></p>
+          </div>
+
+          <div class="space-y-3 pt-1 text-sm">
+            <div>
+              <div class="flex justify-between mb-1"><span>Vertrauen (2024)</span><span class="font-bold">47 %</span></div>
+              <div class="h-2.5 rounded-full bg-zinc-100 overflow-hidden"><div class="h-full w-[47%] rounded-full bg-[#0F766E]"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span>Teils / teils</span><span class="font-bold">34 %</span></div>
+              <div class="h-2.5 rounded-full bg-zinc-100 overflow-hidden"><div class="h-full w-[34%] rounded-full bg-zinc-400"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span>Misstrauen</span><span class="font-bold">20 %</span></div>
+              <div class="h-2.5 rounded-full bg-zinc-100 overflow-hidden"><div class="h-full w-[20%] rounded-full bg-zinc-800"></div></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Kennzahlen-Karten -->
+        <article class="pop-reveal lg:col-span-5 rounded-3xl border border-zinc-200 bg-white p-6 sm:p-7 shadow-sm flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <h3 class="text-lg font-bold text-zinc-900">Generationen &amp; Kanäle</h3>
+            <p class="text-sm text-zinc-600 leading-relaxed">
+              Pauschale Kampfbegriffe wie „Lügenpresse“ erzeugen ein „Wir gegen die“-Schema – selbst wenn Medien im Alltag deutlich mehr Rückhalt haben als soziale Netzwerke.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-2xl bg-[#F7F5F0] p-4">
+              <p class="text-xs text-zinc-500">Unter 30 Jahre</p>
+              <p class="mt-1 text-2xl font-extrabold text-[#0F766E]">64 %</p>
+              <p class="text-[11px] text-zinc-500">Vertrauen in Medien</p>
+            </div>
+            <div class="rounded-2xl bg-[#F7F5F0] p-4">
+              <p class="text-xs text-zinc-500">Social Media</p>
+              <p class="mt-1 text-2xl font-extrabold text-zinc-900">3 %</p>
+              <p class="text-[11px] text-zinc-500">Vertrauen 2024</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Mythos-Flipkarten -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pop-reveal">
+        <div class="flip-card h-48" tabindex="0" role="button" aria-label="Mythos 1 umdrehen">
+          <div class="flip-inner h-full w-full">
+            <div class="flip-face flex h-full flex-col justify-between rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#0F766E]">Mythos · Klicken</span>
+              <p class="text-base font-bold text-zinc-900">„Alle Redaktionen schreiben genau dasselbe.“</p>
+              <span class="text-xs text-zinc-400">Fakt anzeigen →</span>
+            </div>
+            <div class="flip-face flip-back flex h-full flex-col justify-between rounded-2xl border border-teal-800 bg-[#0F766E] p-5 text-white shadow-sm">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-teal-100">Fakt</span>
+              <p class="text-sm leading-relaxed">Konkurrierende Redaktionen, Agenturen und Lokalblätter prüfen unterschiedlich; ähnliche Schlagzeilen entstehen oft aus denselben Presseinfos.</p>
+              <span class="text-xs text-teal-100">← Zurück</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card h-48" tabindex="0" role="button" aria-label="Mythos 2 umdrehen">
+          <div class="flip-inner h-full w-full">
+            <div class="flip-face flex h-full flex-col justify-between rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#0F766E]">Mythos · Klicken</span>
+              <p class="text-base font-bold text-zinc-900">„Ein Fehler beweist Absicht und Täuschung.“</p>
+              <span class="text-xs text-zinc-400">Fakt anzeigen →</span>
+            </div>
+            <div class="flip-face flip-back flex h-full flex-col justify-between rounded-2xl border border-teal-800 bg-[#0F766E] p-5 text-white shadow-sm">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-teal-100">Fakt</span>
+              <p class="text-sm leading-relaxed">Zeitdruck und unklare Daten führen zu Fehlern – entscheidend ist, ob Korrekturen erfolgen und Gremien wie der Presserat rügen.</p>
+              <span class="text-xs text-teal-100">← Zurück</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card h-48" tabindex="0" role="button" aria-label="Mythos 3 umdrehen">
+          <div class="flip-inner h-full w-full">
+            <div class="flip-face flex h-full flex-col justify-between rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#0F766E]">Mythos · Klicken</span>
+              <p class="text-base font-bold text-zinc-900">„Auf Social Media wird ehrlicher berichtet.“</p>
+              <span class="text-xs text-zinc-400">Fakt anzeigen →</span>
+            </div>
+            <div class="flip-face flip-back flex h-full flex-col justify-between rounded-2xl border border-teal-800 bg-[#0F766E] p-5 text-white shadow-sm">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-teal-100">Fakt</span>
+              <p class="text-sm leading-relaxed">Algorithmen belohnen Empörung und Reichweite. Nur 3 % vertrauen Social-Media-Quellen pauschal.</p>
+              <span class="text-xs text-teal-100">← Zurück</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · PRESSERAT-ZEITSTRAHL (2020–2025) & DIAGRAMM -->
+    <section id="presserat" class="space-y-6">
+      <div class="pop-reveal flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-zinc-200 pb-4">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-[#0F766E]">Modul 02 · Corona &amp; Presserat</p>
+          <h2 class="font-editorial text-3xl font-extrabold tracking-tight text-zinc-900">Öffentliche Rügen (2020–2025)</h2>
+        </div>
+        <p class="text-xs text-zinc-500">Ziffer 2 (Sorgfaltspflicht) &amp; Selbstkontrolle</p>
+      </div>
+
+      <div class="pop-reveal grid grid-cols-1 lg:grid-cols-12 gap-6 rounded-3xl border border-zinc-200 bg-white p-6 sm:p-7 shadow-sm">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-lg font-bold text-zinc-900">Zeitstrahl &amp; Diagramm</h3>
+            <div id="timeline-buttons" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- SVG-Säulendiagramm -->
+          <div class="rounded-2xl bg-[#F7F5F0] p-4">
+            <svg id="presserat-chart" viewBox="0 0 520 210" class="w-full h-auto" role="img" aria-label="Säulendiagramm öffentlicher Rügen 2020 bis 2025">
+              <line x1="44" y1="176" x2="500" y2="176" stroke="#D4D4D8" stroke-width="1.5" />
+              <line x1="44" y1="126" x2="500" y2="126" stroke="#E4E4E7" stroke-dasharray="4 4" />
+              <line x1="44" y1="76" x2="500" y2="76" stroke="#E4E4E7" stroke-dasharray="4 4" />
+              <text x="10" y="180" font-size="11" fill="#71717A">0</text>
+              <text x="6" y="130" font-size="11" fill="#71717A">50</text>
+              <text x="4" y="80" font-size="11" fill="#71717A">100</text>
+              <g id="chart-bars"></g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col justify-between gap-4 rounded-2xl border border-zinc-200 bg-[#F7F5F0] p-5">
+          <div class="space-y-2.5">
+            <p id="timeline-year" class="text-xs font-extrabold uppercase tracking-widest text-[#0F766E]">2025</p>
+            <p id="timeline-count" class="font-editorial text-4xl font-extrabold text-zinc-900">102 Rügen</p>
+            <p id="timeline-desc" class="text-sm text-zinc-700 leading-relaxed"></p>
+          </div>
+          <div class="rounded-xl border border-zinc-200 bg-white p-3.5 text-xs text-zinc-600 space-y-1">
+            <p class="font-bold text-zinc-900">Einordnung zu Corona (2020):</p>
+            <p>Von 4.085 Beschwerden waren 87 % unbegründet. Bei Rügen stand Ziffer 2 (Sorgfaltspflicht) im Mittelpunkt – der Presserat ist keine Justiz, schafft aber Transparenz.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · WAHLEN: 9 PROFILE, 5 FUNKTIONEN & BETEILIGUNG 2021 VS. 2025 -->
+    <section id="wahlen" class="space-y-6">
+      <div class="pop-reveal flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-zinc-200 pb-4">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-[#0F766E]">Modul 03 · Demokratie &amp; Wahl</p>
+          <h2 class="font-editorial text-3xl font-extrabold tracking-tight text-zinc-900">9 Wahlprofile, 5 Funktionen &amp; Beteiligung</h2>
+        </div>
+        <div class="flex flex-wrap gap-1.5 no-print">
+          <button type="button" data-filter="alle" aria-pressed="true" class="filter-btn rounded-xl border border-zinc-300 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-800 transition">Alle (9)</button>
+          <button type="button" data-filter="waehlt" aria-pressed="false" class="filter-btn rounded-xl border border-zinc-300 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-800 transition">Wählt</button>
+          <button type="button" data-filter="skeptisch" aria-pressed="false" class="filter-btn rounded-xl border border-zinc-300 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-800 transition">Skeptisch</button>
+          <button type="button" data-filter="nicht-berechtigt" aria-pressed="false" class="filter-btn rounded-xl border border-zinc-300 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-800 transition">Nicht berechtigt</button>
+        </div>
+      </div>
+
+      <!-- 9 Wahlprofile mit realistisch schattierten SVG-Porträts -->
+      <div id="profiles-grid" class="pop-reveal grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <!-- 5 Funktionen & Wahlbeteiligung 2021 vs. 2025 -->
+      <div class="pop-reveal grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <article class="lg:col-span-7 rounded-3xl border border-zinc-200 bg-white p-6 sm:p-7 shadow-sm space-y-4">
+          <h3 class="text-lg font-bold text-zinc-900">Die 5 Funktionen von Wahlen (M2)</h3>
+          <ol class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <li class="rounded-2xl bg-[#F7F5F0] p-4"><strong class="text-[#0F766E]">1. Legitimation:</strong><p class="mt-1 text-zinc-600">Begründet demokratische Macht und Verantwortung.</p></li>
+            <li class="rounded-2xl bg-[#F7F5F0] p-4"><strong class="text-[#0F766E]">2. Auswahl:</strong><p class="mt-1 text-zinc-600">Entscheidet über Personen und Programme.</p></li>
+            <li class="rounded-2xl bg-[#F7F5F0] p-4"><strong class="text-[#0F766E]">3. Kontrolle:</strong><p class="mt-1 text-zinc-600">Sorgt für Rechenschaftspflicht im Turnus.</p></li>
+            <li class="rounded-2xl bg-[#F7F5F0] p-4"><strong class="text-[#0F766E]">4. Repräsentation:</strong><p class="mt-1 text-zinc-600">Bildet gesellschaftliche Gruppen ab.</p></li>
+            <li class="sm:col-span-2 rounded-2xl bg-[#F7F5F0] p-4"><strong class="text-[#0F766E]">5. Regierung &amp; Opposition:</strong><p class="mt-1 text-zinc-600">Schafft handlungsfähige Mehrheiten und sichtbare parlamentarische Kontrolle.</p></li>
+          </ol>
+        </article>
+
+        <article class="lg:col-span-5 rounded-3xl border border-zinc-200 bg-white p-6 sm:p-7 shadow-sm space-y-5">
+          <h3 class="text-lg font-bold text-zinc-900">Wahlbeteiligung: 2021 vs. 2025</h3>
+          <div class="space-y-4 text-sm">
+            <div>
+              <div class="flex justify-between mb-1.5"><span>Bundestagswahl 2021</span><span class="font-bold text-zinc-700">76,6 %</span></div>
+              <div class="h-3.5 rounded-full bg-zinc-100 overflow-hidden"><div class="h-full w-[76.6%] rounded-full bg-zinc-400"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1.5"><span>Bundestagswahl 2025</span><span class="font-extrabold text-[#0F766E]">82,5 %</span></div>
+              <div class="h-3.5 rounded-full bg-zinc-100 overflow-hidden"><div class="h-full w-[82.5%] rounded-full bg-[#0F766E]"></div></div>
+            </div>
+          </div>
+          <blockquote class="rounded-2xl border-l-4 border-[#0F766E] bg-[#F7F5F0] p-4 text-sm text-zinc-800">
+            „Wahlen allein machen noch keine Demokratie.“
+            <footer class="mt-1 text-xs font-semibold text-zinc-500">Barack Obama (M3)</footer>
+          </blockquote>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4 · 5-FRAGEN-QUIZ & QUELLEN -->
+    <section id="quiz" class="pop-reveal rounded-3xl border border-zinc-200 bg-white p-6 sm:p-8 shadow-sm space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 pb-4">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-[#0F766E]">Modul 04 · Selbsttest</p>
+          <h2 class="font-editorial text-3xl font-extrabold tracking-tight text-zinc-900">5-Fragen-Quiz</h2>
+        </div>
+        <div class="flex items-center gap-2 no-print">
+          <span id="quiz-score" class="rounded-xl bg-[#F7F5F0] px-3.5 py-1.5 text-sm font-extrabold text-zinc-900">0 / 5</span>
+          <button id="quiz-reset" type="button" class="rounded-xl border border-zinc-300 px-3.5 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 transition">Zurücksetzen</button>
+        </div>
+      </div>
+      <div id="quiz-container" class="space-y-3"></div>
+      <div id="quiz-summary" class="rounded-2xl bg-[#F7F5F0] px-4 py-3.5 text-sm font-medium text-zinc-700">
+        Beantworte alle fünf Fragen für dein Ergebnis.
+      </div>
+
+      <div class="rounded-2xl border border-zinc-200 bg-[#F7F5F0] p-4 text-xs text-zinc-600 space-y-1">
+        <p class="font-bold text-zinc-900">Quellen &amp; Grundlage</p>
+        <p>Schulbuch-Materialien (M1–M3, Wahlprofile &amp; 5 Wahlfunktionen), Mainzer Langzeitstudie zum Medienvertrauen (Welle 2024), Deutscher Presserat (Rügenstatistik 2020–2025), Bundeswahlleiterin (Bundestagswahlen 2021 &amp; 2025).</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER MIT EU-AI-ACT-TRANSPARENZHINWEIS & PLATZHALTERN -->
+  <footer class="border-t border-zinc-200 bg-white">
+    <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-7 sm:px-6 text-xs text-zinc-600 md:flex-row md:items-center md:justify-between">
+      <p><strong class="text-zinc-900">Projektteam / Klasse:</strong> [Namen einfügen] · [Klasse / Kurs einfügen]</p>
+      <p class="max-w-xl">
+        <strong class="text-zinc-900">EU-AI-Act-Transparenzhinweis:</strong> Nachgespielte Charaktere, Stimmen oder Visualisierungen wurden teilweise KI-gestützt erzeugt und dienen ausschließlich der schulischen Veranschaulichung.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Lokaler Video-Fallback, falls projektvideo.mp4 noch nicht im Ordner liegt
+    const videoEl = document.getElementById('projekt-video');
+    const videoFallback = document.getElementById('video-fallback');
+    if (videoEl && videoFallback) {
+      const sourceEl = videoEl.querySelector('source');
+      const hideFallback = () => { videoFallback.style.display = 'none'; };
+      videoEl.addEventListener('loadeddata', hideFallback);
+      videoEl.addEventListener('play', hideFallback);
+      if (sourceEl) {
+        sourceEl.addEventListener('error', () => { videoFallback.style.display = 'flex'; });
+      }
+    }
+
+    // Scroll-Fortschrittsbalken
+    const progressBar = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      progressBar.style.width = `${pct}%`;
+    }, { passive: true });
+
+    // Pop-in Scroll-Animationen (IntersectionObserver)
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.pop-reveal').forEach((el) => revealObs.observe(el));
+
+    // Animierte Zähler
+    const counterObs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = parseFloat(el.dataset.target || '0');
+        const decimals = parseInt(el.dataset.decimals || '0', 10);
+        const start = performance.now();
+        const duration = 900;
+        const tick = (now) => {
+          const p = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - p, 3);
+          const val = (target * eased).toFixed(decimals).replace('.', ',');
+          el.textContent = val;
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+        counterObs.unobserve(el);
+      });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('.counter').forEach((el) => counterObs.observe(el));
+
+    // Realistisch schattierte SVG-Porträt-Factory
+    function portraitSVG(skin, hair, shirt, accent, seed) {
+      const gradId = `skinGrad_${seed}`;
+      return `
+        <svg viewBox="0 0 96 96" class="h-full w-full" aria-hidden="true">
+          <defs>
+            <radialGradient id="${gradId}" cx="42%" cy="35%" r="60%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28" />
+              <stop offset="65%" stop-color="${skin}" stop-opacity="1" />
+              <stop offset="100%" stop-color="#18181B" stop-opacity="0.22" />
+            </radialGradient>
+          </defs>
+          <rect width="96" height="96" fill="${accent}" fill-opacity="0.14" />
+          <path d="M16 96 C20 71, 34 63, 48 63 C62 63, 76 71, 80 96 Z" fill="${shirt}" />
+          <rect x="42" y="54" width="12" height="14" rx="5" fill="${skin}" />
+          <ellipse cx="48" cy="42" rx="18" ry="21" fill="url(#${gradId})" />
+          <path d="M30 39 C31 20, 65 20, 66 39 C61 30, 35 30, 30 39 Z" fill="${hair}" />
+          <circle cx="41" cy="43" r="2.1" fill="#18181B" />
+          <circle cx="55" cy="43" r="2.1" fill="#18181B" />
+          <path d="M38 38 Q41 36 44 38" stroke="#18181B" stroke-width="1.6" fill="none" stroke-linecap="round" />
+          <path d="M52 38 Q55 36 58 38" stroke="#18181B" stroke-width="1.6" fill="none" stroke-linecap="round" />
+          <path d="M43 52 Q48 56 53 52" stroke="#7F1D1D" stroke-width="1.8" fill="none" stroke-linecap="round" />
+        </svg>`;
+    }
+
+    // Interaktiver Vertrauenscheck
+    const slider = document.getElementById('trust-slider');
+    const trustValue = document.getElementById('trust-value');
+    const trustNote = document.getElementById('trust-note');
+    const checkAvatar = document.getElementById('check-avatar');
+    checkAvatar.innerHTML = portraitSVG('#E7C2A6', '#27272A', '#0F766E', '#0F766E', 'check');
+
+    function updateTrust() {
+      const val = Number(slider.value);
+      trustValue.textContent = `${val} %`;
+      const diff = val - 47;
+      if (Math.abs(diff) <= 8) {
+        trustNote.textContent = `Sehr nah am Bundesdurchschnitt von 2024 (47 %). Kritische Prüfung bleibt trotzdem wichtig.`;
+      } else if (diff > 8) {
+        trustNote.textContent = `Du vertraust etablierten Medien stärker als der Schnitt (47 %).`;
+      } else {
+        trustNote.textContent = `Du bist skeptischer als der Schnitt (47 %) – achte besonders auf Primärquellen und Rügen.`;
+      }
+    }
+    slider.addEventListener('input', updateTrust);
+    updateTrust();
+
+    // Mythos-Flipkarten (Klick + Tastatur)
+    document.querySelectorAll('.flip-card').forEach((card) => {
+      const toggle = () => card.classList.toggle('is-flipped');
+      card.addEventListener('click', toggle);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggle();
+        }
+      });
+    });
+
+    // Presserat-Zeitstrahl (2020–2025) + SVG-Diagramm
+    const presseratData = [
+      { year: 2020, count: 53, desc: 'Corona-Jahr mit 4.085 Beschwerden (87 % unbegründet); Ziffer 2 (Sorgfaltspflicht) im Fokus.' },
+      { year: 2021, count: 58, desc: 'Fortgesetzte Debatten um Pandemie-Maßnahmen und Kennzeichnungspflichten.' },
+      { year: 2022, count: 64, desc: 'Erhöhte Aufmerksamkeit für Kriegsberichterstattung und Quellenprüfung.' },
+      { year: 2023, count: 73, desc: 'Anstieg öffentlicher Rügen nach Abklingen der akuten Pandemie-Lage.' },
+      { year: 2024, count: 86, desc: 'Deutlicher Zuwachs bei Rügen zu Recherche- und Trennungsgrundsätzen.' },
+      { year: 2025, count: 102, desc: 'Erstmals über 100 öffentliche Rügen in einem Jahr – Selbstkontrolle bleibt sichtbar.' }
+    ];
+
+    const timelineButtons = document.getElementById('timeline-buttons');
+    const chartBars = document.getElementById('chart-bars');
+    const timelineYear = document.getElementById('timeline-year');
+    const timelineCount = document.getElementById('timeline-count');
+    const timelineDesc = document.getElementById('timeline-desc');
+    let activeYear = 2025;
+
+    function renderPresserat() {
+      timelineButtons.innerHTML = '';
+      chartBars.innerHTML = '';
+      const maxVal = 120;
+
+      presseratData.forEach((item, idx) => {
+        const isActive = item.year === activeYear;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = item.year;
+        btn.className = isActive
+          ? 'rounded-lg bg-[#0F766E] px-2.5 py-1 text-xs font-bold text-white'
+          : 'rounded-lg border border-zinc-300 bg-[#F7F5F0] px-2.5 py-1 text-xs font-semibold text-zinc-700 hover:bg-zinc-200/70';
+        btn.addEventListener('click', () => {
+          activeYear = item.year;
+          renderPresserat();
+        });
+        timelineButtons.appendChild(btn);
+
+        const barWidth = 54;
+        const x = 62 + idx * 72;
+        const barHeight = Math.round((item.count / maxVal) * 140);
+        const y = 176 - barHeight;
+
+        const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        rect.setAttribute('x', x);
+        rect.setAttribute('y', y);
+        rect.setAttribute('width', barWidth);
+        rect.setAttribute('height', barHeight);
+        rect.setAttribute('rx', '8');
+        rect.setAttribute('fill', isActive ? '#0F766E' : '#A1A1AA');
+        rect.style.cursor = 'pointer';
+        rect.addEventListener('click', () => {
+          activeYear = item.year;
+          renderPresserat();
+        });
+
+        const valText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        valText.setAttribute('x', x + barWidth / 2);
+        valText.setAttribute('y', y - 6);
+        valText.setAttribute('text-anchor', 'middle');
+        valText.setAttribute('font-size', '11');
+        valText.setAttribute('font-weight', '700');
+        valText.setAttribute('fill', isActive ? '#0F766E' : '#3F3F46');
+        valText.textContent = item.count;
+
+        const yrText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        yrText.setAttribute('x', x + barWidth / 2);
+        yrText.setAttribute('y', 195);
+        yrText.setAttribute('text-anchor', 'middle');
+        yrText.setAttribute('font-size', '11');
+        yrText.setAttribute('fill', '#52525B');
+        yrText.textContent = item.year;
+
+        chartBars.appendChild(rect);
+        chartBars.appendChild(valText);
+        chartBars.appendChild(yrText);
+      });
+
+      const current = presseratData.find((d) => d.year === activeYear) || presseratData[presseratData.length - 1];
+      timelineYear.textContent = `Jahr ${current.year}`;
+      timelineCount.textContent = `${current.count} Rügen`;
+      timelineDesc.textContent = current.desc;
+    }
+    renderPresserat();
+
+    // Alle 9 Wahlprofile mit SVG-Porträts & Filter
+    const profiles = [
+      { name: 'Mirko, 17', group: 'skeptisch', label: 'Skeptisch', quote: '„Politik wirkt oft zu alt – trotzdem muss Jugend sichtbar bleiben.“', skin: '#E6BE9A', hair: '#18181B', shirt: '#3F3F46', accent: '#52525B' },
+      { name: 'Benedikt, 45', group: 'skeptisch', label: 'Skeptisch', quote: '„Koalitionen nach der Wahl frustrieren – Kontrolle bleibt wichtig.“', skin: '#DDA988', hair: '#52525B', shirt: '#27272A', accent: '#71717A' },
+      { name: 'Alma, 35', group: 'nicht-berechtigt', label: 'Nicht berechtigt', quote: '„Ohne Wahlrecht merkt man, wie wertvoll jede Stimme ist.“', skin: '#C68B67', hair: '#1C1917', shirt: '#0F766E', accent: '#0F766E' },
+      { name: 'Luna, 18', group: 'waehlt', label: 'Wählt', quote: '„Erstwählen heißt mitentscheiden, statt nur zu kommentieren.“', skin: '#F1CFB8', hair: '#78350F', shirt: '#0F766E', accent: '#0F766E' },
+      { name: 'Matilda, 22', group: 'waehlt', label: 'Wählt', quote: '„Wer nicht wählt, überlässt anderen das Feld.“', skin: '#E8C3A9', hair: '#451A03', shirt: '#18181B', accent: '#0F766E' },
+      { name: 'Cecilia, 21', group: 'waehlt', label: 'Wählt', quote: '„Zukunftsthemen brauchen Beteiligung aller Generationen.“', skin: '#D7A384', hair: '#27272A', shirt: '#0F766E', accent: '#0F766E' },
+      { name: 'Renate, 70', group: 'skeptisch', label: 'Skeptisch', quote: '„Vertrauen muss man sich verdienen – auch bei Wahlen.“', skin: '#F0CEB9', hair: '#D4D4D8', shirt: '#57534E', accent: '#78716C' },
+      { name: 'Tariq, 16', group: 'nicht-berechtigt', label: 'Nicht berechtigt', quote: '„Noch nicht wahlberechtigt, aber mitten in der Debatte.“', skin: '#B97E5B', hair: '#09090B', shirt: '#0F766E', accent: '#0F766E' },
+      { name: 'Sascha B., 50', group: 'waehlt', label: 'Wählt', quote: '„Demokratie lebt von Beteiligung und sachlicher Kritik.“', skin: '#E2B697', hair: '#52525B', shirt: '#334155', accent: '#0F766E' }
+    ];
+
+    const profilesGrid = document.getElementById('profiles-grid');
+    let currentFilter = 'alle';
+
+    function renderProfiles() {
+      const list = currentFilter === 'alle' ? profiles : profiles.filter((p) => p.group === currentFilter);
+      profilesGrid.innerHTML = list.map((p, i) => `
+        <article class="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm flex items-start gap-3.5">
+          <div class="h-14 w-14 shrink-0 overflow-hidden rounded-2xl border border-zinc-200 bg-[#F7F5F0]">
+            ${portraitSVG(p.skin, p.hair, p.shirt, p.accent, `${p.group}_${i}`)}
+          </div>
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <h3 class="text-sm font-bold text-zinc-900">${p.name}</h3>
+              <span class="rounded-full bg-zinc-100 px-2 py-0.5 text-[10px] font-semibold text-zinc-700">${p.label}</span>
+            </div>
+            <p class="text-xs text-zinc-600 leading-relaxed">${p.quote}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach((b) => {
+          b.setAttribute('aria-pressed', String(b.dataset.filter === currentFilter));
+        });
+        renderProfiles();
+      });
+    });
+    renderProfiles();
+
+    // 5-Fragen-Quiz
+    const quizQuestions = [
+      { q: '1. Wie hoch lag das Vertrauen in etablierte Medien 2024?', opts: ['47 %', '34 %', '20 %'], correct: 0 },
+      { q: '2. Wie hoch lag das Vertrauen in Social Media 2024?', opts: ['64 %', '3 %', '20 %'], correct: 1 },
+      { q: '3. Wie hoch war der Anteil unbegründeter Beschwerden beim Presserat 2020?', opts: ['53 %', '87 %', '42 %'], correct: 1 },
+      { q: '4. Wie viele öffentliche Rügen verzeichnete der Presserat 2025?', opts: ['73', '86', '102'], correct: 2 },
+      { q: '5. Wie hoch war die Wahlbeteiligung bei der Bundestagswahl 2025?', opts: ['76,6 %', '82,5 %', '88,1 %'], correct: 1 }
+    ];
+    const answers = new Map();
+    const quizContainer = document.getElementById('quiz-container');
+    const quizScore = document.getElementById('quiz-score');
+    const quizSummary = document.getElementById('quiz-summary');
+
+    function renderQuiz() {
+      quizContainer.innerHTML = '';
+      let score = 0;
+
+      quizQuestions.forEach((item, qIdx) => {
+        const chosen = answers.get(qIdx);
+        if (chosen === item.correct) score += 1;
+
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl border border-zinc-200 bg-[#F7F5F0] p-4 space-y-2.5';
+        card.innerHTML = `<p class="text-sm font-bold text-zinc-900">${item.q}</p>`;
+
+        const row = document.createElement('div');
+        row.className = 'grid grid-cols-1 sm:grid-cols-3 gap-2';
+
+        item.opts.forEach((opt, optIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = opt;
+          let classes = 'rounded-xl border border-zinc-300 bg-white px-3 py-2 text-xs font-semibold text-zinc-800 hover:border-zinc-900 text-left transition';
+          if (chosen !== undefined) {
+            if (optIdx === item.correct) classes = 'rounded-xl border border-[#0F766E] bg-teal-50 px-3 py-2 text-xs font-bold text-teal-950 text-left';
+            else if (optIdx === chosen) classes = 'rounded-xl border border-zinc-900 bg-zinc-200 px-3 py-2 text-xs font-bold text-zinc-900 text-left';
+          }
+          btn.className = classes;
+          btn.addEventListener('click', () => {
+            answers.set(qIdx, optIdx);
+            renderQuiz();
+          });
+          row.appendChild(btn);
+        });
+
+        card.appendChild(row);
+        quizContainer.appendChild(card);
+      });
+
+      quizScore.textContent = `${score} / ${quizQuestions.length}`;
+      if (answers.size < quizQuestions.length) {
+        quizSummary.textContent = `Bisher ${answers.size} von ${quizQuestions.length} Fragen beantwortet.`;
+      } else if (score === quizQuestions.length) {
+        quizSummary.textContent = '5 / 5 Punkte – Alle Fakten sauber im Griff.';
+      } else {
+        quizSummary.textContent = `${score} / 5 Punkte – Schau bei Bedarf noch einmal kurz in die Module oben.`;
+      }
+    }
+
+    document.getElementById('quiz-reset').addEventListener('click', () => {
+      answers.clear();
+      renderQuiz();
+    });
+    renderQuiz();
+  </script>
+</body>
+</html>
